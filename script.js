@@ -42,7 +42,6 @@ async function getWeather(city) {
 }
 
 function showLocationWeather(name, lat, lon) {
-  console.log(name);
   let currentCityEl = document.getElementById("currentCity");
   currentCityEl.textContent = name;
 
