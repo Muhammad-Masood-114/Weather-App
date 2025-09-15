@@ -18,6 +18,20 @@
         <p>💧 Humidity: <span id="humidity"></span>%</p>
         <p>☁️ Condition: <span id="condition"></span></p>
       </div>
+      <div id="currentLocationWeather" class="hidden">
+        <h2>📍 Location</h2>
+        <p id="currentCity"></p>
+        <div id="map">
+          <iframe
+            id="mapFrame"
+            width="100%"
+            height="250"
+            style="border: 0"
+            allowfullscreen=""
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
 
       <p id="error" class="error hidden"></p>
     </div>

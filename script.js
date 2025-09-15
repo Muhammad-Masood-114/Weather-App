@@ -31,10 +31,29 @@ async function getWeather(city) {
     conditionEl.textContent = data.weather[0].description;
     iconEl.src = `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
     weatherDiv.classList.remove("hidden");
+    if (data) {
+      let { name, lat, lon } = data;
+      showLocationWeather(name, lat, lon);
+    }
   } catch (error) {
     errorEl.textContent = error.message;
     errorEl.classList.remove("hidden");
   }
+}
+
+function showLocationWeather(name, lat, lon) {
+  console.log(name);
+  let currentCityEl = document.getElementById("currentCity");
+  currentCityEl.textContent = name;
+
+  let currentWeatherDiv = document.getElementById("currentLocationWeather");
+
+  const mapUrl = `https://www.google.com/maps?q=${lat},${lon}&hl=es;z=14&output=embed`;
+
+  const mapFrame = document.getElementById("mapFrame");
+  mapFrame.src = mapUrl;
+
+  currentWeatherDiv.classList.remove("hidden");
 }
 
 searchBtn.addEventListener("click", () => {
